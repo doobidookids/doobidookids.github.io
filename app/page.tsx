@@ -43,10 +43,12 @@ export default function Home() {
   useEffect(() => {
     const saved = window.localStorage.getItem("doobidoo-locale");
     if (saved === "ko" || saved === "en") { setLocale(saved); document.documentElement.lang = saved; return; }
-    const isKorea = Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Seoul" || navigator.language.toLowerCase().startsWith("ko");
-    const detected = isKorea ? "ko" : "en";
-    setLocale(detected);
-    document.documentElement.lang = detected;
+    const applyDetected = (country?: string) => {
+      const isKorea = country === "KR" || (!country && (Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Seoul" || navigator.language.toLowerCase().startsWith("ko")));
+      const detected = isKorea ? "ko" : "en";
+      setLocale(detected); document.documentElement.lang = detected;
+    };
+    fetch("/api/locale").then(response => response.ok ? response.json() : null).then(data => applyDetected(data?.country)).catch(() => applyDetected());
   }, []);
 
   const changeLocale = (next: "ko" | "en") => {
