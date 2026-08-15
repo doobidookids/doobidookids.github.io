@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 const siteUrl = process.env.GITHUB_ACTIONS === "true"
-  ? "https://wonpro.github.io/doobidoo/"
+  ? "https://doobidookids.github.io/"
   : "https://doobidoo-kids-official.wooner01.chatgpt.site/";
 
 export const metadata: Metadata = {
