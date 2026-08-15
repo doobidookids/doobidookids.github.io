@@ -11,6 +11,8 @@ const brandConfig = {
   contactEmail: "",
 };
 
+const assetPath = (file: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/${file}`;
+
 const worlds = [
   { name: "DINOSAURS", copy: "Roar into prehistoric adventures.", icon: "🦖", color: "green" },
   { name: "ANIMALS", copy: "Wild friends. Big personalities.", icon: "🦁", color: "yellow" },
@@ -48,7 +50,7 @@ export default function Home() {
       const detected = isKorea ? "ko" : "en";
       setLocale(detected); document.documentElement.lang = detected;
     };
-    fetch("/api/locale").then(response => response.ok ? response.json() : null).then(data => applyDetected(data?.country)).catch(() => applyDetected());
+    applyDetected();
   }, []);
 
   const changeLocale = (next: "ko" | "en") => {
@@ -92,8 +94,8 @@ export default function Home() {
           </div>
           <div className="hero-visual" aria-label="DOOBIDOO green dinosaur mascot and colorful brand logo">
             <div className="spark s1">✦</div><div className="spark s2">★</div><div className="spark s3">●</div>
-            <img className="channel-banner" src="/channel-banner.jpg" alt="DOOBIDOO colorful official channel banner with green dinosaur mascot" />
-            <img className="mascot-badge" src="/channel-profile.jpg" alt="DOOBIDOO official green dinosaur mascot" />
+            <img className="channel-banner" src={assetPath("channel-banner.jpg")} alt="DOOBIDOO colorful official channel banner with green dinosaur mascot" />
+            <img className="mascot-badge" src={assetPath("channel-profile.jpg")} alt="DOOBIDOO official green dinosaur mascot" />
             <div className="world-pill pill-lion">🦁 <span>ANIMALS</span></div>
             <div className="world-pill pill-truck">🚙 <span>MACHINES</span></div>
             <div className="world-pill pill-robot">🤖 <span>ROBOTS</span></div>
@@ -156,7 +158,7 @@ export default function Home() {
 
       <section className="parents section" id="parents">
         <div className="container parents-grid">
-          <div className="parent-card"><img src="/channel-profile.jpg" alt="Friendly DOOBIDOO dinosaur mascot" /><span className="care-badge">MADE<br />WITH CARE<br />♥</span></div>
+          <div className="parent-card"><img src={assetPath("channel-profile.jpg")} alt="Friendly DOOBIDOO dinosaur mascot" /><span className="care-badge">MADE<br />WITH CARE<br />♥</span></div>
           <div className="section-copy"><div className="eyebrow">{L("FOR PARENTS & GUARDIANS","부모님과 보호자께")}</div><h2>{L("Fun for Kids.","아이에게는 즐겁게.")}<br /><em>{L("Made with Care.","세심한 마음으로.")}</em></h2><p>{L("DOOBIDOO creates colorful animated adventures designed to be exciting, playful and easy to enjoy around the world.","두비두는 전 세계 아이들이 신나고 즐겁게 볼 수 있는 다채로운 애니메이션 모험을 만듭니다.")}</p><p>{L("Our action focuses on cartoon-style fun rather than realistic violence.","사실적인 폭력 대신 만화적인 재미와 유쾌한 액션에 집중합니다.")}</p>
             <ul className="check-list"><li>{L("Cartoon-style action","만화적인 액션")}</li><li>{L("No graphic violence or gore","잔혹하거나 사실적인 폭력 없음")}</li><li>{L("Friendly, playful tone","친근하고 유쾌한 분위기")}</li><li>{L("Global visual storytelling","글로벌 비주얼 스토리텔링")}</li></ul>
           </div>
