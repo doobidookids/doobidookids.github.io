@@ -23,9 +23,26 @@ const worlds = [
 ];
 
 const episodes = [
-  { title: "The Adventure Is Getting Ready", matchup: "NEW WORLDS · COMING SOON", art: "dino", icon: "🦖" },
-  { title: "A Wild Challenge Awaits", matchup: "BIG ROARS · FUNNY SURPRISES", art: "wild", icon: "🦁" },
-  { title: "Machines Meet Their Match", matchup: "MEGA WHEELS · BIG FUN", art: "machine", icon: "🚙" },
+  {
+    id: "GhUrCUbpwzo",
+    titleEn: "Poot! Fly, Little Dinosaur 🦖💨",
+    titleKo: "뿡! 날아라 도마뱀 🦖💨",
+    matchupEn: "T-REX FART ROCKET · DINOSAUR SONG",
+    matchupKo: "티라노사우루스 방귀 로켓 · 신나는 공룡 동요",
+    duration: "0:58",
+    thumbnail: "episodes/dinosaur-fart-rocket.jpg",
+    videoUrl: "https://www.youtube.com/watch?v=GhUrCUbpwzo",
+  },
+  {
+    id: "xkmg1qNNFQ4",
+    titleEn: "Lion vs. Excavator 🦁💥🚜 — Who Will Win?",
+    titleKo: "사자 VS 굴착기 🦁💥🚜 과연 누가 이길까?",
+    matchupEn: "ANIMALS · MACHINES · FUN BATTLE",
+    matchupKo: "동물 · 탈것 · 신나는 대결",
+    duration: "2:15",
+    thumbnail: "episodes/lion-vs-excavator.jpg",
+    videoUrl: "https://www.youtube.com/watch?v=xkmg1qNNFQ4",
+  },
 ];
 
 function Logo() {
@@ -138,15 +155,16 @@ export default function Home() {
           <div className="split-heading"><div><div className="eyebrow">{L("FEATURED EPISODES","추천 에피소드")}</div><h2>{L("Watch the","모험을")} <em>{L("Adventure","만나 보세요")}</em></h2></div><a className="text-link" href={brandConfig.youtubeUrl} target="_blank" rel="noreferrer">{L("VISIT OUR CHANNEL","채널 방문하기")} <span>↗</span></a></div>
           <div className="episode-grid">
             {episodes.map((episode) => (
-              <article className="episode-card" key={episode.title}>
-                <a className={`episode-thumb ${episode.art}`} href={brandConfig.youtubeUrl} target="_blank" rel="noreferrer" aria-label={`Watch ${episode.title} on YouTube`}>
-                  <span className="episode-character">{episode.icon}</span><span className="coming">{L("COMING SOON","곧 공개")}</span><span className="round-play">▶</span>
+              <article className="episode-card" key={episode.id}>
+                <a className="episode-thumb" href={episode.videoUrl} target="_blank" rel="noreferrer" aria-label={L(`Watch ${episode.titleEn} on YouTube`, `${episode.titleKo} 유튜브에서 보기`)}>
+                  <img src={assetPath(episode.thumbnail)} alt={L(`${episode.titleEn} video thumbnail`, `${episode.titleKo} 영상 썸네일`)} />
+                  <span className="episode-duration">{episode.duration}</span><span className="round-play">▶</span>
                 </a>
-                <div className="episode-info"><span>{episode.matchup}</span><h3>{L(episode.title,["새로운 모험을 준비하고 있어요","야생의 도전이 기다려요","탈것들의 멋진 대결"][episodes.indexOf(episode)])}</h3><a href={brandConfig.youtubeUrl} target="_blank" rel="noreferrer">{L("Watch on YouTube","유튜브에서 보기")} ↗</a></div>
+                <div className="episode-info"><span>{L(episode.matchupEn,episode.matchupKo)}</span><h3>{L(episode.titleEn,episode.titleKo)}</h3><a href={episode.videoUrl} target="_blank" rel="noreferrer">{L("Watch on YouTube","유튜브에서 보기")} ↗</a></div>
               </article>
             ))}
           </div>
-          <p className="episode-note">{L("New DOOBIDOO adventures will appear here when they are published.","새로운 두비두 모험이 공개되면 이곳에서 만날 수 있어요.")}</p>
+          <p className="episode-note">{L("Two DOOBIDOO adventures are now ready to watch. New episodes will be added here.","두비두의 첫 두 모험을 지금 만나 보세요. 새 영상도 이곳에 계속 추가됩니다.")}</p>
         </div>
       </section>
 
